@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Send Message</h2>
+
+<form method="post">
+  {% csrf_token %}
+  <input name="name" placeholder="Name" required>
+  <br><br>
+  <input name="text" placeholder="Message" required>
+  <br><br>
+  <button type="submit">Send</button>
+</form>
+
+{% if saved %}
+  <hr>
+  <h2>Message Saved</h2>
+  <p>Name: {{ name }}</p>
+  <p>Message: {{ text }}</p>
+{% endif %}
+
+</body>
+</html>
